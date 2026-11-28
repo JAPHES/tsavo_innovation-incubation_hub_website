@@ -119,6 +119,37 @@ PROGRAMME_HIGHLIGHTS = (
     ),
 )
 
+SEAVURIA_BOOTCAMP = SimpleNamespace(
+    label="Recent programme",
+    title="From Innovation to Impact: SeaVuria STEM Boot Camp",
+    description=(
+        "From 24 to 26 November 2026, TIIH of Taita Taveta University ran a practical "
+        "workshop for six student teams participating in the SeaVuria STEM Extravaganza. "
+        "With facilitators, school mentors and SeaVuria representatives, students worked "
+        "on customer needs, value propositions, business models, costs, revenue and "
+        "partnerships. Each team developed a Business Model Canvas, a 90-day innovation "
+        "action plan and an entrepreneurial pitch."
+    ),
+    date="24–26 November 2026",
+    partner="SeaVuria STEM Extravaganza",
+    main_photo="images/programmes/seavuria-team-workshop.webp",
+    main_photo_alt="SeaVuria student teams working together during the TIIH boot camp",
+    gallery=(
+        SimpleNamespace(
+            photo="images/programmes/seavuria-student-prototype.webp",
+            alt="Student team demonstrating an innovation prototype during the workshop",
+            width=640,
+            height=480,
+        ),
+        SimpleNamespace(
+            photo="images/programmes/seavuria-student-presentation.webp",
+            alt="Student presenting a team's challenge and proposed solution",
+            width=957,
+            height=903,
+        ),
+    ),
+)
+
 PARTNERS = (
     SimpleNamespace(
         name="Mbeya University of Science and Technology",

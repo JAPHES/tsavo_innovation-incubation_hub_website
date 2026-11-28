@@ -157,6 +157,18 @@ class CorePageTests(TestCase):
 
     def test_programmes_and_partnerships_pages_use_approved_feedback(self):
         programmes = self.client.get(reverse("core:programmes_events"))
+        self.assertContains(programmes, "From Innovation to Impact: SeaVuria STEM Boot Camp")
+        self.assertContains(programmes, "24–26 November 2026")
+        self.assertContains(programmes, "six student teams")
+        self.assertContains(programmes, "Business Model Canvas")
+        self.assertContains(programmes, "90-day innovation action plan")
+        for image in (
+            "seavuria-team-workshop.webp",
+            "seavuria-student-prototype.webp",
+            "seavuria-student-presentation.webp",
+        ):
+            self.assertContains(programmes, image)
+        self.assertLess(programmes.content.index(b'id="seavuria-bootcamp"'), programmes.content.index(b'id="whitebox-bootcamp"'))
         self.assertContains(programmes, "Huduma Whitebox Entrepreneurship Boot Camp")
         self.assertContains(programmes, "29 September 2026")
         self.assertContains(programmes, "whitebox-bootcamp-facilitator.png")
@@ -199,6 +211,9 @@ class CorePageTests(TestCase):
             "images/team/anne_nyabuti.jpeg",
             "images/programmes/whitebox-training-2026-flyer.png",
             "images/programmes/whitebox-bootcamp-facilitator.png",
+            "images/programmes/seavuria-team-workshop.webp",
+            "images/programmes/seavuria-student-prototype.webp",
+            "images/programmes/seavuria-student-presentation.webp",
             "images/partners/mbeya-university-logo.jpg",
             "images/partners/cambridge-judge-logo.png",
             "images/partners/africa-2100-logo.png",

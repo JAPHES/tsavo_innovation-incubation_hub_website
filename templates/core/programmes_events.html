@@ -10,6 +10,29 @@
   </div>
 </section>
 
+<section class="section programme-feature-section programme-feature-section-seavuria" id="seavuria-bootcamp" aria-labelledby="seavuria-title">
+  <div class="container programme-feature-grid">
+    <div class="programme-feature-copy">
+      <span class="eyebrow">{{ seavuria_bootcamp.label }}</span>
+      <h2 id="seavuria-title">{{ seavuria_bootcamp.title }}</h2>
+      <p>{{ seavuria_bootcamp.description }}</p>
+      <div class="programme-facts">
+        <span><i class="bi bi-calendar-event" aria-hidden="true"></i> {{ seavuria_bootcamp.date }}</span>
+        <span><i class="bi bi-people" aria-hidden="true"></i> {{ seavuria_bootcamp.partner }}</span>
+      </div>
+    </div>
+    <figure class="programme-photo-gallery">
+      <img class="programme-photo-main" src="{% static seavuria_bootcamp.main_photo %}" alt="{{ seavuria_bootcamp.main_photo_alt }}" loading="lazy" width="1264" height="663">
+      <div class="programme-photo-thumbnails">
+        {% for image in seavuria_bootcamp.gallery %}
+          <img src="{% static image.photo %}" alt="{{ image.alt }}" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">
+        {% endfor %}
+      </div>
+      <figcaption>Student teams developing and presenting their innovations during the workshop.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section programme-feature-section" id="whitebox-bootcamp" aria-labelledby="whitebox-title">
   <div class="container">
     <div class="programme-feature-grid">

@@ -12,6 +12,7 @@ from .content import (
     PARTNERS,
     PROGRAMS,
     PROGRAMME_HIGHLIGHTS,
+    SEAVURIA_BOOTCAMP,
     SERVICES,
     banner_context,
 )
@@ -51,6 +52,7 @@ def programmes_events(request):
     context = banner_context("programmes")
     context.update({
         "programme_highlights": PROGRAMME_HIGHLIGHTS,
+        "seavuria_bootcamp": SEAVURIA_BOOTCAMP,
         "upcoming_events": Event.objects.filter(
             is_published=True, start_datetime__gte=timezone.now()
         )[:6],
